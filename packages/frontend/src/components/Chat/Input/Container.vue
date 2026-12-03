@@ -266,7 +266,7 @@ onMounted(() => {
           'text-fg-default': !isLoading,
           'text-fg-subtle': isLoading,
         }"
-        class="border-0 outline-none font-mono resize-none bg-transparent flex-1 text-body focus:outline-none focus:ring-0 overflow-y-auto scrollbar-none"
+        class="border-0 outline-none! font-mono resize-none bg-transparent flex-1 text-body focus:ring-0 overflow-y-auto scrollbar-none"
         spellcheck="false"
         autocomplete="off"
         autocorrect="off"

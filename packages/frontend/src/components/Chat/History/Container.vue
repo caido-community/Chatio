@@ -62,7 +62,7 @@ const showContextMenu = (event: MouseEvent, chatId: string) => {
 
 <template>
   <Card
-    class="h-full w-[240px]"
+    class="h-full w-60"
     :pt="{
       body: { class: 'h-full p-0 flex flex-col' },
       content: { class: 'h-full flex flex-col' },
@@ -70,12 +70,12 @@ const showContextMenu = (event: MouseEvent, chatId: string) => {
   >
     <template #content>
       <div
-        class="p-3 border-b border-surface-700 flex items-center justify-between"
+        class="p-3 border-b border-line-subtle flex items-center justify-between"
       >
-        <h3 class="text-sm font-semibold">Chat History</h3>
+        <h3 class="text-caption font-bold">Chat History</h3>
         <i
           v-tooltip="'Export All'"
-          class="fas fa-download text-surface-400 hover:text-white cursor-pointer transition-colors"
+          class="fas fa-download text-fg-subtle hover:text-fg-strong cursor-pointer transition-colors"
           @click="emit('exportAll')"
         />
       </div>
@@ -83,7 +83,7 @@ const showContextMenu = (event: MouseEvent, chatId: string) => {
       <div class="flex-1 overflow-auto">
         <div
           v-if="isProjectChanging"
-          class="p-4 text-center text-surface-400 text-sm"
+          class="p-4 text-center text-fg-subtle text-caption"
         >
           <i class="fas fa-spinner fa-spin mr-2" />Loading...
         </div>
@@ -91,8 +91,8 @@ const showContextMenu = (event: MouseEvent, chatId: string) => {
         <div
           v-for="chat in chatHistory"
           :key="chat.id"
-          class="p-3 cursor-pointer border-b border-surface-800 hover:bg-surface-800 transition-colors"
-          :class="{ 'bg-surface-700': currentChatId === chat.id }"
+          class="p-3 cursor-pointer border-b border-line-subtle hover:bg-surface-hover transition-colors"
+          :class="{ 'bg-surface-selected': currentChatId === chat.id }"
           @click="emit('loadChat', chat.id)"
           @contextmenu.prevent="showContextMenu($event, chat.id)"
         >
@@ -100,25 +100,27 @@ const showContextMenu = (event: MouseEvent, chatId: string) => {
             <InputText
               ref="editInputRef"
               :model-value="editingTitle"
-              class="flex-1 text-sm"
+              class="flex-1 text-caption"
               @update:model-value="emit('updateEditTitle', $event)"
               @keyup.enter="emit('saveEdit')"
               @keyup.escape="emit('cancelEdit')"
               @click.stop
             />
             <i
-              class="fas fa-check text-green-400 hover:text-green-300 cursor-pointer"
+              class="fas fa-check text-fg-success hover:text-fg-success cursor-pointer"
               @click.stop="emit('saveEdit')"
             />
             <i
-              class="fas fa-times text-surface-400 hover:text-white cursor-pointer"
+              class="fas fa-times text-fg-subtle hover:text-fg-strong cursor-pointer"
               @click.stop="emit('cancelEdit')"
             />
           </div>
 
           <div v-else>
-            <div class="text-sm font-medium truncate">{{ chat.title }}</div>
-            <div class="text-xs text-surface-500 mt-1">
+            <div class="text-caption font-medium truncate">
+              {{ chat.title }}
+            </div>
+            <div class="text-caption text-fg-muted mt-1">
               {{ formatDate(chat.timestamp) }} • {{ chat.messageCount }} msgs
             </div>
           </div>
@@ -126,7 +128,7 @@ const showContextMenu = (event: MouseEvent, chatId: string) => {
 
         <div
           v-if="chatHistory.length === 0 && !isProjectChanging"
-          class="p-4 text-center text-surface-400 text-sm"
+          class="p-4 text-center text-fg-subtle text-caption"
         >
           No chat history yet
         </div>

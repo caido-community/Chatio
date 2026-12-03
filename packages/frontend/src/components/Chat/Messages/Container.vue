@@ -166,9 +166,9 @@ const showContextMenu = (event: MouseEvent, index: number) => {
           class="flex items-center justify-center h-full"
         >
           <div class="text-center max-w-md">
-            <i class="fas fa-robot text-4xl text-primary mb-4" />
-            <h2 class="text-xl font-semibold mb-2">Welcome to Chatio</h2>
-            <p class="text-surface-400 mb-6">
+            <i class="fas fa-robot icon-message text-fg-primary mb-4" />
+            <h2 class="text-title font-bold mb-2">Welcome to Chatio</h2>
+            <p class="text-fg-subtle mb-6">
               Your AI-powered security assistant
             </p>
             <div class="space-y-2">
@@ -177,7 +177,7 @@ const showContextMenu = (event: MouseEvent, index: number) => {
                 :key="prompt"
                 :label="prompt"
                 class="w-full justify-start"
-                severity="secondary"
+                severity="contrast"
                 text
                 @click="emit('selectPrompt', prompt)"
               />
@@ -196,29 +196,34 @@ const showContextMenu = (event: MouseEvent, index: number) => {
             <div
               class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
               :class="
-                message.role === 'user' ? 'bg-primary-600' : 'bg-surface-700'
+                message.role === 'user'
+                  ? 'bg-fill-primary text-fg-on-primary'
+                  : 'bg-surface-selected'
               "
             >
-              <i v-if="message.role === 'user'" class="fas fa-user text-xs" />
+              <i
+                v-if="message.role === 'user'"
+                class="fas fa-user text-caption"
+              />
               <component
                 :is="getModelIcon(message)"
                 v-else-if="getModelIcon(message)"
                 class="w-4 h-4"
               />
-              <i v-else class="fas fa-robot text-xs" />
+              <i v-else class="fas fa-robot text-caption" />
             </div>
 
             <div
               :class="[
-                'rounded-lg p-3',
+                'rounded p-3',
                 message.role === 'user'
-                  ? 'bg-primary-600 max-w-[90%]'
-                  : 'bg-surface-800 flex-1 min-w-0',
+                  ? 'bg-fill-primary text-fg-on-primary max-w-9/10'
+                  : 'bg-surface-raised flex-1 min-w-0',
               ]"
             >
               <div
                 v-if="message.role === 'assistant' && message.model"
-                class="text-xs text-surface-500 mb-1"
+                class="text-caption text-fg-muted mb-1"
               >
                 {{ getModelName(message) }}
               </div>
@@ -229,7 +234,7 @@ const showContextMenu = (event: MouseEvent, index: number) => {
                 <div
                   v-for="file in message.files"
                   :key="file.name"
-                  class="flex items-center gap-1 px-2 py-1 bg-surface-700 rounded text-xs"
+                  class="flex items-center gap-1 px-2 py-1 bg-surface-selected rounded text-caption"
                 >
                   <i
                     :class="
@@ -237,10 +242,10 @@ const showContextMenu = (event: MouseEvent, index: number) => {
                         ? 'fas fa-image'
                         : 'fas fa-file'
                     "
-                    class="text-surface-400"
+                    class="text-fg-subtle"
                   />
                   <span
-                    class="cursor-pointer hover:text-primary-400"
+                    class="cursor-pointer hover:text-fg-primary"
                     @click="
                       file.type.startsWith('image/') &&
                       emit('openImage', file, message.files)
@@ -256,10 +261,10 @@ const showContextMenu = (event: MouseEvent, index: number) => {
                   message.content === '' &&
                   isLoading
                 "
-                class="flex items-center gap-2 text-surface-400"
+                class="flex items-center gap-2 text-fg-subtle"
               >
-                <i class="fas fa-spinner fa-spin text-xs" />
-                <span class="text-sm">{{
+                <i class="fas fa-spinner fa-spin text-caption" />
+                <span class="text-caption">{{
                   currentStatus || "Thinking..."
                 }}</span>
               </div>
@@ -270,7 +275,7 @@ const showContextMenu = (event: MouseEvent, index: number) => {
               >
                 <button
                   type="button"
-                  class="flex items-center gap-2 text-xs text-surface-500 hover:text-surface-300 transition-colors"
+                  class="flex items-center gap-2 text-caption text-fg-muted hover:text-fg-default transition-colors"
                   @click="toggleThinking(message.id, !!message.content)"
                 >
                   <i
@@ -281,14 +286,14 @@ const showContextMenu = (event: MouseEvent, index: number) => {
                         : 'fa-chevron-right',
                     ]"
                   />
-                  <i class="fas fa-brain text-surface-500" />
+                  <i class="fas fa-brain text-fg-muted" />
                   <span>Thought for {{ message.thinkingDuration ?? 0 }}s</span>
                 </button>
                 <Markdown
                   v-if="isThinkingExpanded(message.id, !!message.content)"
                   :content="message.reasoning ?? ''"
                   variant="thinking"
-                  class="mt-2 pl-4 border-l-2 border-surface-500/30 max-h-48 overflow-y-auto"
+                  class="mt-2 pl-4 border-l-2 border-line-default max-h-48 overflow-y-auto"
                 />
               </div>
               <Markdown
@@ -296,11 +301,7 @@ const showContextMenu = (event: MouseEvent, index: number) => {
                 :content="message.content"
                 @click="handleContentClick"
               />
-              <div
-                v-else
-                class="text-sm leading-relaxed"
-                @click="handleContentClick"
-              >
+              <div v-else class="text-caption" @click="handleContentClick">
                 {{ message.content }}
               </div>
             </div>

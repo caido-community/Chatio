@@ -21,18 +21,18 @@ const modelCount = (providerId: string) =>
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">AI Providers</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-heading font-bold">AI Providers</h3>
+          <p class="text-caption text-fg-subtle">
             AI providers and models are managed in Caido Settings
           </p>
         </div>
 
-        <div class="p-4 bg-surface-800 rounded-lg space-y-3">
+        <div class="p-4 bg-surface-raised rounded space-y-3">
           <div class="flex items-center gap-3">
-            <i class="fas fa-info-circle text-primary-400 text-xl" />
+            <i class="fas fa-info-circle text-fg-primary text-title" />
             <div>
               <h4 class="font-medium">Configure Providers in Caido</h4>
-              <p class="text-sm text-surface-400 mt-1">
+              <p class="text-caption text-fg-subtle mt-1">
                 Go to <strong>Caido Settings → AI</strong> to add providers and
                 choose which models are available to Chatio.
               </p>
@@ -40,11 +40,11 @@ const modelCount = (providerId: string) =>
           </div>
         </div>
 
-        <div class="p-4 bg-surface-700/50 rounded-lg">
+        <div class="p-4 bg-surface-selected rounded">
           <h4 class="font-medium mb-2">Configured Providers</h4>
           <div
             v-if="providers.length > 0"
-            class="grid grid-cols-3 gap-3 text-sm"
+            class="grid grid-cols-3 gap-3 text-caption"
           >
             <div
               v-for="provider in providers"
@@ -56,14 +56,14 @@ const modelCount = (providerId: string) =>
                 v-if="provider.icon"
                 class="h-4 w-4 shrink-0"
               />
-              <i v-else class="fas fa-check-circle text-green-400" />
+              <i v-else class="fas fa-check-circle text-fg-success" />
               <span class="truncate">{{ provider.label }}</span>
-              <span class="text-surface-400 shrink-0">
+              <span class="text-fg-subtle shrink-0">
                 {{ modelCount(provider.id) }} models
               </span>
             </div>
           </div>
-          <p v-else class="text-sm text-surface-400">
+          <p v-else class="text-caption text-fg-subtle">
             No AI providers configured yet. Add one in Caido Settings → AI to
             start chatting.
           </p>

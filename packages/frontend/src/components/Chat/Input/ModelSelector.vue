@@ -61,7 +61,7 @@ const handleSelect = (model: AIUpstreamModel) => {
   <div ref="containerRef" class="relative">
     <button
       type="button"
-      class="flex items-center gap-2 rounded transition-colors border px-3 py-1.5 text-sm bg-surface-800 border-surface-700 hover:bg-surface-700 hover:text-surface-100 text-surface-400 cursor-pointer"
+      class="flex items-center gap-2 rounded transition-colors border px-3 py-1.5 text-caption bg-surface-raised border-line-subtle hover:bg-surface-hover hover:text-fg-strong text-fg-subtle cursor-pointer"
       @click="toggle"
     >
       <component
@@ -69,7 +69,7 @@ const handleSelect = (model: AIUpstreamModel) => {
         v-if="selectedProvider?.icon"
         class="h-4 w-4"
       />
-      <span class="truncate max-w-[160px]">
+      <span class="truncate max-w-40">
         {{
           selected?.displayName ??
           (models.length === 0 ? "No models available" : "Select model")
@@ -77,11 +77,11 @@ const handleSelect = (model: AIUpstreamModel) => {
       </span>
       <i
         v-if="selected && supportsReasoning(selected)"
-        class="fas fa-brain text-xs text-surface-500"
+        class="fas fa-brain text-caption text-fg-muted"
       />
       <i
         :class="[
-          'fas fa-chevron-down transition-transform text-xs',
+          'fas fa-chevron-down transition-transform text-caption',
           isOpen ? 'rotate-180' : '',
         ]"
       />
@@ -97,11 +97,11 @@ const handleSelect = (model: AIUpstreamModel) => {
     >
       <div
         v-if="isOpen"
-        class="absolute left-0 bottom-full mb-1 z-[10001] flex h-52 w-80 flex-row overflow-hidden rounded-lg border border-surface-700 bg-surface-900 shadow-xl"
+        class="absolute left-0 bottom-full mb-1 z-floating flex h-52 w-80 flex-row overflow-hidden rounded border border-line-subtle bg-surface-page"
       >
         <div
           v-if="providers.length === 0"
-          class="flex flex-1 items-center justify-center px-4 text-center text-sm text-surface-500"
+          class="flex flex-1 items-center justify-center px-4 text-center text-caption text-fg-muted"
         >
           No AI providers configured. Add one in Caido Settings → AI.
         </div>
@@ -109,17 +109,17 @@ const handleSelect = (model: AIUpstreamModel) => {
         <template v-else>
           <!-- Providers Panel -->
           <div
-            class="flex w-28 flex-col overflow-y-auto border-r border-surface-700 bg-surface-800/30"
+            class="flex w-28 flex-col overflow-y-auto border-r border-line-subtle bg-surface-raised"
           >
             <button
               v-for="provider in providers"
               :key="provider.id"
               type="button"
               :class="[
-                'group relative flex items-center gap-2 px-2.5 py-2 text-left text-sm transition-colors',
+                'group relative flex items-center gap-2 px-2.5 py-2 text-left text-caption transition-colors',
                 activeProvider === provider.id
-                  ? 'bg-surface-700/50 text-surface-100 font-medium'
-                  : 'text-surface-400 hover:bg-surface-800 hover:text-surface-200',
+                  ? 'bg-surface-selected text-fg-strong font-medium'
+                  : 'text-fg-subtle hover:bg-surface-hover hover:text-fg-default',
               ]"
               @click="activeProvider = provider.id"
             >
@@ -131,23 +131,23 @@ const handleSelect = (model: AIUpstreamModel) => {
               <span class="truncate flex-1">{{ provider.label }}</span>
               <div
                 v-if="activeProvider === provider.id"
-                class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary-500"
+                class="absolute left-0 top-0 bottom-0 w-0.5 bg-fill-primary"
               />
             </button>
           </div>
 
           <!-- Models Panel -->
-          <div class="flex flex-1 flex-col overflow-y-auto bg-surface-900">
+          <div class="flex flex-1 flex-col overflow-y-auto bg-surface-page">
             <div v-if="modelsForProvider.length > 0" class="flex flex-col py-1">
               <button
                 v-for="model in modelsForProvider"
                 :key="model.modelId"
                 type="button"
                 :class="[
-                  'w-full truncate px-3 py-1.5 text-left text-sm transition-colors',
+                  'w-full truncate px-3 py-1.5 text-left text-caption transition-colors',
                   model.modelId === selectedKey
-                    ? 'bg-surface-700 text-surface-100'
-                    : 'text-surface-300 hover:bg-surface-800 hover:text-surface-100',
+                    ? 'bg-surface-selected text-fg-strong'
+                    : 'text-fg-default hover:bg-surface-hover hover:text-fg-strong',
                 ]"
                 @click="handleSelect(model)"
               >
@@ -157,11 +157,11 @@ const handleSelect = (model: AIUpstreamModel) => {
                     <i
                       v-if="supportsReasoning(model)"
                       v-tooltip.right="'Reasoning Model'"
-                      class="fas fa-brain text-[10px] text-surface-500"
+                      class="fas fa-brain text-caption text-fg-muted"
                     />
                     <i
                       v-if="model.modelId === selectedKey"
-                      class="fas fa-check text-xs text-surface-100"
+                      class="fas fa-check text-caption text-fg-strong"
                     />
                   </div>
                 </div>
@@ -170,7 +170,7 @@ const handleSelect = (model: AIUpstreamModel) => {
 
             <div
               v-else
-              class="flex flex-1 items-center justify-center px-4 text-center text-sm text-surface-500"
+              class="flex flex-1 items-center justify-center px-4 text-center text-caption text-fg-muted"
             >
               No models available
             </div>

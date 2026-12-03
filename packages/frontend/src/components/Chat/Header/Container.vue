@@ -30,12 +30,12 @@ const emit = defineEmits<{
             size="small"
             @click="emit('toggleHistory')"
           />
-          <span class="font-medium text-sm">{{ title }}</span>
+          <span class="font-medium text-caption">{{ title }}</span>
           <span
             v-if="autoSaveEnabled"
-            class="text-xs text-surface-500 flex items-center gap-1"
+            class="text-caption text-fg-muted flex items-center gap-1"
           >
-            <i class="fas fa-save text-green-500" />Auto-save
+            <i class="fas fa-save text-fg-success" />Auto-save
           </span>
         </div>
         <div class="flex items-center gap-2">

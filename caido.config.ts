@@ -9,7 +9,7 @@ export default defineConfig({
   id,
   name: "Chatio",
   description: "An AI-powered assistant for hackers and security professionals built for Caido",
-  version: "2.1.0",
+  version: "2.2.0",
   author: {
     name: "Amr Elsagaei",
     email: "info@amralsagaei.com",

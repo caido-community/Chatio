@@ -234,7 +234,7 @@ const showContextMenu = (event: MouseEvent, index: number) => {
                 <div
                   v-for="file in message.files"
                   :key="file.name"
-                  class="flex items-center gap-1 px-2 py-1 bg-surface-selected rounded text-caption"
+                  class="flex items-center gap-1 px-2 py-1 bg-surface-selected text-fg-default rounded text-caption"
                 >
                   <i
                     :class="

@@ -35,12 +35,14 @@ const hasNext = computed(() => currentIndex < images.length - 1);
         class="absolute left-0"
         @click="emit('navigate', 'prev')"
       />
+      <!-- eslint-disable design/no-arbitrary-value -- the preview must fit the window height, which no spacing step can express -->
       <img
         v-if="currentImage !== undefined"
         :src="currentImage.content"
         :alt="currentImage.name"
-        class="max-h-160 max-w-full object-contain"
+        class="max-h-[70vh] max-w-full object-contain"
       />
+      <!-- eslint-enable design/no-arbitrary-value -->
       <Button
         v-if="hasNext"
         icon="fas fa-chevron-right"

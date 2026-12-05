@@ -1,3 +1,110 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@reference "tailwindcss/theme.css";
+@reference "@caido/tokens/tokens.css";
+
+@import "tailwindcss/utilities.css" source(none);
+
+@source "../";
+@source "../../node_modules/@caido/primevue/dist/primevue.mjs";
+
+@theme inline {
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --text-sm: var(--text-caption);
+  --text-xl: var(--text-title);
+}
+
+@utility icon-message {
+  font-size: var(--icon-message);
+}
+
+.chatio-markdown {
+  width: 90%;
+
+  & p {
+    margin: 0.5em 0;
+  }
+
+  & code {
+    background: var(--color-surface-selected);
+    padding: 0.2em 0.4em;
+    border-radius: var(--radius);
+    font-size: 0.9em;
+    color: var(--color-fg-strong);
+  }
+
+  & pre {
+    background: var(--color-surface-page);
+    padding: 1em;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin: 0.5em 0;
+    width: 100%;
+  }
+
+  & pre code {
+    background: none;
+    padding: 0;
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.5em;
+    margin: 0.5em 0;
+  }
+
+  & h1,
+  & h2,
+  & h3 {
+    margin: 0.8em 0 0.4em 0;
+    font-weight: var(--font-weight-bold);
+  }
+
+  & blockquote {
+    border-left: 3px solid var(--color-line-default);
+    padding-left: 1em;
+    margin: 0.5em 0;
+    color: var(--color-fg-subtle);
+  }
+
+  & a {
+    color: var(--color-fg-link);
+    text-decoration: underline;
+  }
+
+  & strong {
+    font-weight: var(--font-weight-bold);
+  }
+
+  & hr {
+    border: none;
+    border-top: 1px solid var(--color-line-default);
+    margin: 1em 0;
+  }
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5em 0;
+  }
+
+  & th,
+  & td {
+    border: 1px solid var(--color-line-default);
+    padding: 0.5em;
+    text-align: left;
+  }
+}
+
+.chatio-markdown-thinking {
+  font-size: var(--text-caption);
+
+  &,
+  & * {
+    color: var(--color-fg-muted);
+  }
+
+  & code {
+    background: var(--color-surface-subtle);
+  }
+}

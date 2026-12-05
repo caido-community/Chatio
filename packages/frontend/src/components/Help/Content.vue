@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const aboutInfo = {
   name: "Chatio",
-  version: "2.0.0",
+  version: "2.2.0",
   description:
     "Chatio is an AI-powered security assistant plugin for Caido, helping you analyze requests, review code, and get expert security guidance.",
   author: {
@@ -15,30 +15,30 @@ const aboutInfo = {
 </script>
 
 <template>
-  <div class="max-w-3xl space-y-12 pb-[36rem]">
+  <div class="max-w-3xl space-y-12 pb-144">
     <section id="getting-started">
-      <h2 class="text-2xl font-semibold mb-4">Getting Started</h2>
-      <p class="text-surface-300 leading-relaxed mb-4">
+      <h2 class="text-title font-bold mb-4">Getting Started</h2>
+      <p class="text-fg-default mb-4">
         Chatio is an AI-powered security assistant plugin for Caido. It
         integrates with Caido's AI SDK to provide intelligent analysis of HTTP
         requests, code review, vulnerability assessment, and expert security
         guidance directly within your testing workflow.
       </p>
-      <p class="text-surface-300 leading-relaxed mb-6">
+      <p class="text-fg-default mb-6">
         Chatio leverages Caido's built-in AI provider system, so every provider
         and model you configure in Caido is available in Chatio.
       </p>
 
       <div
-        class="bg-surface-800 border border-surface-700 rounded p-4 mb-4 text-sm text-surface-300"
+        class="bg-surface-raised border border-line-subtle rounded p-4 mb-4 text-caption text-fg-default"
       >
-        <i class="fas fa-circle-exclamation text-primary-400 mr-2"></i>
-        Chatio requires <strong>Caido 0.59.0 or newer</strong>.
+        <i class="fas fa-circle-exclamation text-fg-primary mr-2"></i>
+        Chatio requires <strong>Caido 0.60.0 or newer</strong>.
       </div>
 
-      <div class="border border-surface-700 rounded p-4">
-        <h3 class="text-lg font-semibold mb-3">Quick Start</h3>
-        <ol class="list-decimal list-inside space-y-2 text-surface-300">
+      <div class="border border-line-subtle rounded p-4">
+        <h3 class="text-heading font-bold mb-3">Quick Start</h3>
+        <ol class="list-decimal list-inside space-y-2 text-fg-default">
           <li>
             Go to <strong>Caido Settings → AI</strong> to configure your
             providers
@@ -49,7 +49,9 @@ const aboutInfo = {
           <li>Start chatting with the AI assistant</li>
           <li>
             Use
-            <code class="px-1.5 py-0.5 bg-surface-800 rounded text-xs">@</code>
+            <code class="px-1.5 py-0.5 bg-surface-raised rounded text-caption"
+              >@</code
+            >
             to mention Replay sessions for context
           </li>
         </ol>
@@ -57,16 +59,16 @@ const aboutInfo = {
     </section>
 
     <section id="configuration">
-      <h2 class="text-2xl font-semibold mb-4">Configuration</h2>
-      <p class="text-surface-300 leading-relaxed mb-6">
+      <h2 class="text-title font-bold mb-4">Configuration</h2>
+      <p class="text-fg-default mb-6">
         Chatio uses Caido's AI SDK for provider and model management. Configure
         your providers in Caido's settings.
       </p>
 
       <div class="space-y-4">
-        <div class="border border-surface-700 rounded p-4">
-          <h3 class="text-lg font-semibold mb-3">Providers and Models</h3>
-          <p class="text-surface-300 text-sm">
+        <div class="border border-line-subtle rounded p-4">
+          <h3 class="text-heading font-bold mb-3">Providers and Models</h3>
+          <p class="text-fg-default text-caption">
             Caido owns the list of providers and models. Any provider you add in
             Caido, such as OpenRouter, OpenAI, Anthropic, Gemini or a custom
             endpoint, shows up in the model picker with the models Caido makes
@@ -75,9 +77,9 @@ const aboutInfo = {
           </p>
         </div>
 
-        <div class="bg-surface-800 border border-surface-700 rounded p-4">
-          <p class="text-surface-300 text-sm">
-            <i class="fas fa-info-circle text-primary-400 mr-2"></i>
+        <div class="bg-surface-raised border border-line-subtle rounded p-4">
+          <p class="text-fg-default text-caption">
+            <i class="fas fa-info-circle text-fg-primary mr-2"></i>
             <strong>How to Configure:</strong> Go to
             <strong>Caido Settings → AI</strong> and add your preferred
             provider.
@@ -87,18 +89,18 @@ const aboutInfo = {
     </section>
 
     <section id="features">
-      <h2 class="text-2xl font-semibold mb-4">Features</h2>
+      <h2 class="text-title font-bold mb-4">Features</h2>
 
       <div class="space-y-6">
-        <div class="border border-surface-700 rounded p-4">
-          <h3 class="text-lg font-semibold mb-3">Replay Session Mentions</h3>
-          <p class="text-surface-300 leading-relaxed mb-3">
+        <div class="border border-line-subtle rounded p-4">
+          <h3 class="text-heading font-bold mb-3">Replay Session Mentions</h3>
+          <p class="text-fg-default mb-3">
             Reference HTTP requests from your Replay sessions directly in chat:
           </p>
-          <ul class="list-disc list-inside space-y-1 text-surface-300 ml-4">
+          <ul class="list-disc list-inside space-y-1 text-fg-default ml-4">
             <li>
               Type
-              <code class="px-1.5 py-0.5 bg-surface-800 rounded text-xs"
+              <code class="px-1.5 py-0.5 bg-surface-raised rounded text-caption"
                 >@</code
               >
               to see available sessions
@@ -113,36 +115,34 @@ const aboutInfo = {
           </ul>
         </div>
 
-        <div class="border border-surface-700 rounded p-4">
-          <h3 class="text-lg font-semibold mb-3">File Attachments</h3>
-          <p class="text-surface-300 leading-relaxed mb-3">
-            Upload text files for analysis:
-          </p>
-          <ul class="list-disc list-inside space-y-1 text-surface-300 ml-4">
+        <div class="border border-line-subtle rounded p-4">
+          <h3 class="text-heading font-bold mb-3">File Attachments</h3>
+          <p class="text-fg-default mb-3">Upload text files for analysis:</p>
+          <ul class="list-disc list-inside space-y-1 text-fg-default ml-4">
             <li>Source code files for security review</li>
             <li>Configuration files and documentation</li>
             <li>HTTP requests and responses saved to disk</li>
             <li>Drag and drop or use the attachment button</li>
           </ul>
-          <p class="text-surface-400 text-sm mt-3">
+          <p class="text-fg-subtle text-caption mt-3">
             Images cannot be attached. Caido's AI provider accepts only text, so
             an image would never reach the model regardless of which provider or
             model you pick.
           </p>
         </div>
 
-        <div class="border border-surface-700 rounded p-4">
-          <h3 class="text-lg font-semibold mb-3">Chat History</h3>
-          <p class="text-surface-300 leading-relaxed">
+        <div class="border border-line-subtle rounded p-4">
+          <h3 class="text-heading font-bold mb-3">Chat History</h3>
+          <p class="text-fg-default">
             Your conversations are saved per project. Create new chats, rename
             them, export conversations, and switch between different analysis
             sessions from the sidebar.
           </p>
         </div>
 
-        <div class="border border-surface-700 rounded p-4">
-          <h3 class="text-lg font-semibold mb-3">Model Switching</h3>
-          <p class="text-surface-300 leading-relaxed">
+        <div class="border border-line-subtle rounded p-4">
+          <h3 class="text-heading font-bold mb-3">Model Switching</h3>
+          <p class="text-fg-default">
             Switch between AI providers and models on the fly. Each chat
             remembers its selected model, so you can use different models for
             different analysis tasks. If a chat's model is removed from Caido,
@@ -150,24 +150,24 @@ const aboutInfo = {
           </p>
         </div>
 
-        <div class="border border-surface-700 rounded p-4">
-          <h3 class="text-lg font-semibold mb-3">Reasoning Models</h3>
-          <p class="text-surface-300 leading-relaxed mb-3">
+        <div class="border border-line-subtle rounded p-4">
+          <h3 class="text-heading font-bold mb-3">Reasoning Models</h3>
+          <p class="text-fg-default mb-3">
             Models marked with a
-            <i class="fas fa-brain text-surface-400 text-xs"></i> icon think
+            <i class="fas fa-brain text-fg-subtle text-caption"></i> icon think
             before answering, and their reasoning is shown in a collapsible
             section above the reply.
           </p>
-          <p class="text-surface-300 leading-relaxed">
+          <p class="text-fg-default">
             Chatio requests a medium reasoning effort, adjusted to what the
             model supports in Caido, and skips reasoning for models that do not
             support it.
           </p>
         </div>
 
-        <div class="border border-surface-700 rounded p-4">
-          <h3 class="text-lg font-semibold mb-3">Real-time Streaming</h3>
-          <p class="text-surface-300 leading-relaxed">
+        <div class="border border-line-subtle rounded p-4">
+          <h3 class="text-heading font-bold mb-3">Real-time Streaming</h3>
+          <p class="text-fg-default">
             AI responses stream in real-time as they're generated, so you can
             see the output immediately and stop generation if needed.
           </p>
@@ -176,33 +176,33 @@ const aboutInfo = {
     </section>
 
     <section id="settings">
-      <h2 class="text-2xl font-semibold mb-4">Settings</h2>
-      <p class="text-surface-300 leading-relaxed mb-6">
+      <h2 class="text-title font-bold mb-4">Settings</h2>
+      <p class="text-fg-default mb-6">
         Configure Chatio to match your workflow in Settings:
       </p>
 
       <div class="space-y-4">
-        <div class="border border-surface-700 rounded p-4">
-          <h4 class="font-semibold mb-2">System Prompt</h4>
-          <p class="text-surface-300 text-sm">
+        <div class="border border-line-subtle rounded p-4">
+          <h4 class="font-bold mb-2">System Prompt</h4>
+          <p class="text-fg-default text-caption">
             Customize the AI's behavior. The default prompt configures it as a
             senior cybersecurity specialist, but you can modify it for specific
             tasks or personas.
           </p>
         </div>
 
-        <div class="border border-surface-700 rounded p-4">
-          <h4 class="font-semibold mb-2">Context Messages</h4>
-          <p class="text-surface-300 text-sm">
+        <div class="border border-line-subtle rounded p-4">
+          <h4 class="font-bold mb-2">Context Messages</h4>
+          <p class="text-fg-default text-caption">
             Controls how many previous messages are sent as context. Higher
             values provide better conversation continuity but use more tokens.
             Default: 25 messages.
           </p>
         </div>
 
-        <div class="border border-surface-700 rounded p-4">
-          <h4 class="font-semibold mb-2">Auto-save</h4>
-          <p class="text-surface-300 text-sm">
+        <div class="border border-line-subtle rounded p-4">
+          <h4 class="font-bold mb-2">Auto-save</h4>
+          <p class="text-fg-default text-caption">
             When enabled, your conversations are automatically saved and
             restored between sessions.
           </p>
@@ -211,12 +211,12 @@ const aboutInfo = {
     </section>
 
     <section id="troubleshooting">
-      <h2 class="text-2xl font-semibold mb-4">Troubleshooting</h2>
+      <h2 class="text-title font-bold mb-4">Troubleshooting</h2>
 
       <div class="space-y-4">
-        <div class="pb-4 border-b border-surface-700">
-          <h5 class="font-semibold mb-2">AI Request Failed</h5>
-          <p class="text-surface-300 text-sm">
+        <div class="pb-4 border-b border-line-subtle">
+          <h5 class="font-bold mb-2">AI Request Failed</h5>
+          <p class="text-fg-default text-caption">
             This usually indicates an API key or billing issue. Go to
             <strong>Caido Settings → AI</strong>
             to verify your API key is configured correctly. Check your provider
@@ -224,34 +224,34 @@ const aboutInfo = {
           </p>
         </div>
 
-        <div class="pb-4 border-b border-surface-700">
-          <h5 class="font-semibold mb-2">No Response Received</h5>
-          <p class="text-surface-300 text-sm">
+        <div class="pb-4 border-b border-line-subtle">
+          <h5 class="font-bold mb-2">No Response Received</h5>
+          <p class="text-fg-default text-caption">
             The AI provider may be experiencing issues. Try a different model or
             wait a moment. Check that your API key has sufficient credits.
           </p>
         </div>
 
-        <div class="pb-4 border-b border-surface-700">
-          <h5 class="font-semibold mb-2">Rate Limit Exceeded</h5>
-          <p class="text-surface-300 text-sm">
+        <div class="pb-4 border-b border-line-subtle">
+          <h5 class="font-bold mb-2">Rate Limit Exceeded</h5>
+          <p class="text-fg-default text-caption">
             You've made too many requests in a short time. Wait a minute before
             trying again. Consider upgrading your API plan for higher limits.
           </p>
         </div>
 
-        <div class="pb-4 border-b border-surface-700">
-          <h5 class="font-semibold mb-2">Model Not Available</h5>
-          <p class="text-surface-300 text-sm">
+        <div class="pb-4 border-b border-line-subtle">
+          <h5 class="font-bold mb-2">Model Not Available</h5>
+          <p class="text-fg-default text-caption">
             Some models require specific API access. Check that your provider
             account has access to the selected model, and that the model is
             still available in <strong>Caido Settings → AI</strong>.
           </p>
         </div>
 
-        <div class="pb-4 border-b border-surface-700 last:border-b-0">
-          <h5 class="font-semibold mb-2">Images Cannot Be Attached</h5>
-          <p class="text-surface-300 text-sm">
+        <div class="pb-4 border-b border-line-subtle last:border-b-0">
+          <h5 class="font-bold mb-2">Images Cannot Be Attached</h5>
+          <p class="text-fg-default text-caption">
             This is a Caido limitation, not a model one. Caido's AI provider
             accepts only text and tool results, so image attachments are blocked
             rather than silently dropped. Paste the relevant text or HTTP
@@ -262,33 +262,33 @@ const aboutInfo = {
     </section>
 
     <section id="about">
-      <h2 class="text-2xl font-semibold mb-4">About</h2>
-      <p class="text-surface-300 leading-relaxed mb-6">
+      <h2 class="text-title font-bold mb-4">About</h2>
+      <p class="text-fg-default mb-6">
         {{ aboutInfo.description }}
       </p>
 
-      <div class="border border-surface-700 rounded p-4">
+      <div class="border border-line-subtle rounded p-4">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h3 class="text-xl font-bold">{{ aboutInfo.name }}</h3>
-            <p class="text-sm text-surface-400">
+            <h3 class="text-title font-bold">{{ aboutInfo.name }}</h3>
+            <p class="text-caption text-fg-subtle">
               Version {{ aboutInfo.version }}
             </p>
           </div>
         </div>
 
-        <div class="pt-4 border-t border-surface-700">
+        <div class="pt-4 border-t border-line-subtle">
           <div
             class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between"
           >
-            <div class="text-sm text-surface-300">
+            <div class="text-caption text-fg-default">
               <span class="font-medium">Made with</span>
-              <i class="fas fa-heart text-primary-400 mx-1"></i>
+              <i class="fas fa-heart text-fg-primary mx-1"></i>
               <span class="font-medium">by</span>
               <a
                 :href="aboutInfo.author.website"
                 target="_blank"
-                class="font-medium text-primary-400 hover:text-primary-300 transition-colors ml-1"
+                class="font-medium text-fg-primary hover:text-fg-primary transition-colors ml-1"
               >
                 {{ aboutInfo.author.name }}
               </a>
@@ -296,7 +296,7 @@ const aboutInfo = {
             <div class="flex gap-4">
               <a
                 :href="`mailto:${aboutInfo.author.email}`"
-                class="text-sm text-primary-400 hover:text-primary-300 transition-colors flex items-center gap-1"
+                class="text-caption text-fg-primary hover:text-fg-primary transition-colors flex items-center gap-1"
               >
                 <i class="fas fa-envelope"></i>
                 Email
@@ -304,7 +304,7 @@ const aboutInfo = {
               <a
                 :href="aboutInfo.author.linkedin"
                 target="_blank"
-                class="text-sm text-primary-400 hover:text-primary-300 transition-colors flex items-center gap-1"
+                class="text-caption text-fg-primary hover:text-fg-primary transition-colors flex items-center gap-1"
               >
                 <i class="fab fa-linkedin"></i>
                 LinkedIn
@@ -312,7 +312,7 @@ const aboutInfo = {
               <a
                 :href="aboutInfo.author.twitter"
                 target="_blank"
-                class="text-sm text-primary-400 hover:text-primary-300 transition-colors flex items-center gap-1"
+                class="text-caption text-fg-primary hover:text-fg-primary transition-colors flex items-center gap-1"
               >
                 <i class="fab fa-x-twitter"></i>
                 X/Twitter

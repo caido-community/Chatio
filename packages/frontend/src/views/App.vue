@@ -47,14 +47,14 @@ const component = computed(() => {
     <MenuBar breakpoint="320px">
       <template #start>
         <div class="flex">
-          <div class="px-3 py-2 font-bold text-gray-300">Chatio</div>
+          <div class="px-3 py-2 font-bold text-fg-default">Chatio</div>
           <div
             v-for="(item, index) in items"
             :key="index"
-            class="px-3 py-2 cursor-pointer text-gray-300 rounded transition-all duration-200 ease-in-out"
+            class="px-3 py-2 cursor-pointer text-fg-default rounded transition-all duration-200 ease-in-out"
             :class="{
-              'bg-zinc-800/40': page === item.label,
-              'hover:bg-gray-800/10': page !== item.label,
+              'bg-surface-selected': page === item.label,
+              'hover:bg-surface-hover': page !== item.label,
             }"
             @mousedown="item.command"
           >

@@ -3,7 +3,7 @@
   <svg
     xmlns="http://www.w3.org/2000/svg"
     xml:space="preserve"
-    fill="#ffff"
+    fill="currentColor"
     viewBox="0 0 841.89 595.28"
   >
     <path

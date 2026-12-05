@@ -14,16 +14,15 @@
   },
   "devDependencies": {
     "@caido-community/dev": "0.1.7",
-    "@caido/eslint-config": "0.8.0",
-    "@caido/tailwindcss": "0.0.1",
-    "@vitejs/plugin-vue": "5.2.1",
+    "@caido/eslint-config": "0.11.0",
+    "@caido/tokens": "0.1.0",
+    "@tailwindcss/vite": "4.3.3",
     "@types/node": "20.14.9",
+    "@vitejs/plugin-vue": "5.2.1",
     "eslint": "9.39.2",
     "globals": "16.5.0",
     "knip": "5.76.2",
-    "postcss-prefixwrap": "1.51.0",
-    "tailwindcss": "3.4.13",
-    "tailwindcss-primeui": "0.3.4",
+    "tailwindcss": "4.3.3",
     "typescript": "5.5.4",
     "vitest": "4.0.18"
   }

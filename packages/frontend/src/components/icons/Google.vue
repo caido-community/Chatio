@@ -1,5 +1,6 @@
 <script setup lang="ts"></script>
 <template>
+  <!-- eslint-disable design/no-raw-color -- brand logo colours stay fixed in every theme -->
   <svg
     viewBox="0 0 296 298"
     xmlns="http://www.w3.org/2000/svg"
@@ -14,7 +15,7 @@
       x="0"
       y="0"
       maskUnits="userSpaceOnUse"
-      style="mask-type: alpha"
+      class="mask-type-alpha"
     >
       <path
         fill="#3186FF"
@@ -171,4 +172,5 @@
       </filter>
     </defs>
   </svg>
+  <!-- eslint-enable design/no-raw-color -->
 </template>

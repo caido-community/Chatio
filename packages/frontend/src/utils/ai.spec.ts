@@ -53,13 +53,14 @@ describe("model identity", () => {
 
 describe("createModel", () => {
   const support = model("p", "m").support;
-  const effort = (effort: string) => ({
+  type Effort = { kind: string; effort: string; output: string };
+  const effort = (effort: string): Effort => ({
     kind: "effort",
     effort,
     output: "include",
   });
 
-  it.each<[Partial<AIUpstreamModel>, ReturnType<typeof effort> | undefined]>([
+  it.each<[Partial<AIUpstreamModel>, Effort | undefined]>([
     [{ reasoningEfforts: ["minimal", "low", "high"] }, effort("low")],
     [{ reasoningEfforts: ["high", "max"] }, effort("high")],
     [{ reasoningEfforts: [] }, effort("medium")],

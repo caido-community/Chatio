@@ -129,8 +129,8 @@ const confirmClearAll = () => {
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">Data Management</h3>
-          <p class="text-sm text-surface-400">Export and manage your data</p>
+          <h3 class="text-heading font-bold">Data Management</h3>
+          <p class="text-caption text-fg-subtle">Export and manage your data</p>
         </div>
 
         <div class="space-y-3">
@@ -139,21 +139,24 @@ const confirmClearAll = () => {
               label="Export Chat History"
               icon="fas fa-download"
               class="flex-1"
-              severity="secondary"
+              severity="contrast"
+              outlined
               @click="exportChatHistory"
             />
             <Button
               label="Export Settings"
               icon="fas fa-cog"
               class="flex-1"
-              severity="secondary"
+              severity="contrast"
+              outlined
               @click="exportSettings"
             />
             <Button
               label="Import Settings"
               icon="fas fa-upload"
               class="flex-1"
-              severity="secondary"
+              severity="contrast"
+              outlined
               @click="importSettings"
             />
           </div>
@@ -161,20 +164,20 @@ const confirmClearAll = () => {
             <Button
               label="Delete All Chats"
               icon="fas fa-comments"
-              class="flex-1 bg-primary text-white"
+              class="flex-1 bg-fill-primary text-fg-strong"
               @click="showDeleteChatsDialog = true"
             />
             <Button
               label="Clear All Data"
               icon="fas fa-trash"
-              class="flex-1 bg-primary text-white"
+              class="flex-1 bg-fill-primary text-fg-strong"
               @click="showClearAllDialog = true"
             />
           </div>
         </div>
 
         <div
-          class="p-3 bg-surface-800 rounded-lg text-xs text-surface-400 flex items-start gap-2"
+          class="p-3 bg-surface-raised rounded text-caption text-fg-subtle flex items-start gap-2"
         >
           <i class="fas fa-info-circle mt-0.5" />
           <span>
@@ -192,16 +195,16 @@ const confirmClearAll = () => {
     v-model:visible="showDeleteChatsDialog"
     modal
     header="Delete All Chats"
-    :style="{ width: '400px' }"
+    class="w-100"
   >
     <div class="flex items-start gap-3">
-      <i class="fas fa-exclamation-triangle text-amber-400 text-xl mt-1" />
+      <i class="fas fa-exclamation-triangle text-fg-warn text-title mt-1" />
       <div>
-        <p class="text-surface-300">
+        <p class="text-fg-default">
           Are you sure you want to delete all chat history for the current
           project?
         </p>
-        <p class="text-sm text-surface-500 mt-2">
+        <p class="text-caption text-fg-muted mt-2">
           This will only delete chats for this project. Other projects will not
           be affected. This action cannot be undone.
         </p>
@@ -222,13 +225,13 @@ const confirmClearAll = () => {
     v-model:visible="showClearAllDialog"
     modal
     header="Clear All Data"
-    :style="{ width: '400px' }"
+    class="w-100"
   >
     <div class="flex items-start gap-3">
-      <i class="fas fa-times-circle text-red-400 text-xl mt-1" />
+      <i class="fas fa-times-circle text-fg-danger text-title mt-1" />
       <div>
-        <p class="text-surface-300">Are you sure you want to clear ALL data?</p>
-        <p class="text-sm text-surface-500 mt-2">
+        <p class="text-fg-default">Are you sure you want to clear ALL data?</p>
+        <p class="text-caption text-fg-muted mt-2">
           This will remove all settings, API keys, and chat history across ALL
           projects. This action cannot be undone.
         </p>

@@ -22,13 +22,15 @@ const chatSettings = defineModel<{
     <template #content>
       <div class="space-y-4">
         <div class="flex-1">
-          <h3 class="text-md font-semibold">Chat Configuration</h3>
-          <p class="text-sm text-surface-400">Customize your chat experience</p>
+          <h3 class="text-heading font-bold">Chat Configuration</h3>
+          <p class="text-caption text-fg-subtle">
+            Customize your chat experience
+          </p>
         </div>
 
         <div class="space-y-4">
           <div>
-            <label class="text-sm text-surface-400">Context Messages</label>
+            <label class="text-caption text-fg-subtle">Context Messages</label>
             <InputNumber
               v-model="chatSettings.maxMessages"
               :min="5"
@@ -36,30 +38,30 @@ const chatSettings = defineModel<{
               :step="5"
               class="w-full mt-1"
             />
-            <p class="text-xs text-surface-500 mt-1">
+            <p class="text-caption text-fg-muted mt-1">
               Higher values = more context but more tokens
             </p>
           </div>
 
           <div>
-            <label class="text-sm text-surface-400">System Prompt</label>
+            <label class="text-caption text-fg-subtle">System Prompt</label>
             <Textarea
               v-model="chatSettings.systemPrompt"
               rows="8"
               class="w-full mt-1"
               placeholder="Define AI behavior..."
             />
-            <p class="text-xs text-surface-500 mt-1">
+            <p class="text-caption text-fg-muted mt-1">
               Customize how the AI responds to your queries
             </p>
           </div>
 
           <div
-            class="flex items-center justify-between p-3 bg-surface-800 rounded-lg"
+            class="flex items-center justify-between p-3 bg-surface-raised rounded"
           >
             <div>
-              <label class="text-sm font-medium">Auto-save History</label>
-              <p class="text-xs text-surface-500">
+              <label class="text-caption font-medium">Auto-save History</label>
+              <p class="text-caption text-fg-muted">
                 Save conversations automatically
               </p>
             </div>

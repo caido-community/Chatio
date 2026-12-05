@@ -7,8 +7,9 @@
   },
   "dependencies": {
     "@ai-sdk/provider": "3.0.5",
-    "@caido/primevue": "0.1.13",
+    "@caido/primevue": "0.5.1",
     "@caido/sdk-frontend": "0.59.0",
+    "@caido/tokens": "0.1.0",
     "@vueuse/core": "14.1.0",
     "ai": "6.0.48",
     "dompurify": "3.3.1",

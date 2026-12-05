@@ -126,6 +126,7 @@ onMounted(() => {
     <Card
       class="h-fit"
       :pt="{
+        header: { class: 'border-b-0!' },
         body: { class: 'h-fit p-0 flex flex-col' },
         content: { class: 'h-fit flex flex-col' },
       }"
@@ -133,8 +134,8 @@ onMounted(() => {
       <template #header>
         <div class="flex items-center justify-between">
           <div class="p-4">
-            <h2 class="text-lg font-semibold">Settings</h2>
-            <p class="text-sm text-gray-400">
+            <h2 class="text-heading font-bold">Settings</h2>
+            <p class="text-caption text-fg-subtle">
               Configure Chatio to suit your needs
             </p>
           </div>

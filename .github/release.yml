@@ -1,8 +1,0 @@
-changelog:
-  categories:
-    - title: Features
-      labels: ["enhancement"]
-    - title: Fixes
-      labels: ["bug"]
-    - title: Other Changes
-      labels: ["*"]

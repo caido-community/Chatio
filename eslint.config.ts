@@ -1,4 +1,8 @@
-import { defaultConfig } from "@caido/eslint-config";
+import {
+  defaultConfig,
+  designPlugin,
+  designRules,
+} from "@caido/eslint-config";
 import globals from "globals";
 
 export default [
@@ -12,5 +16,10 @@ export default [
         ...globals.browser,
       },
     },
+  },
+  {
+    files: ["packages/frontend/src/**/*.{ts,vue}"],
+    plugins: { design: designPlugin },
+    rules: designRules,
   },
 ];
